@@ -1,0 +1,102 @@
+# Python
+
+**pycache**/
+*.py[cod]
+*$py.class
+
+# Compiled extensions
+
+*.so
+
+# Distribution / packaging
+
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+
+venv/
+#env/
+#ENV/
+.medrag/
+.venv/
+
+# Conda
+
+conda-meta/
+*.conda
+
+# Jupyter Notebook
+
+.ipynb_checkpoints/
+
+
+# Logs
+
+*.log
+
+# Mac / Linux / Windows system files
+
+.DS_Store
+Thumbs.db
+
+# IDE
+
+.vscode/
+.idea/
+
+# Python cache
+
+.pytest_cache/
+.mypy_cache/
+
+# Coverage
+
+htmlcov/
+.coverage
+.coverage.*
+
+# Databases
+
+*.db
+*.sqlite
+*.sqlite3
+
+# Project generated files
+
+src/assets/databases/
+src/assets/files/
+
+# Qdrant local storage
+
+src/assets/databases/qdrant_db/
+
+# Alembic cache
+
+alembic/**pycache**/
+
+# Temporary files
+
+*.tmp
+*.temp
+
+# Compiled python
+
+*.pyc
+
+# Miniconda installer
+
+Miniconda3-latest-Linux-x86_64.sh
+
+
+test
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
