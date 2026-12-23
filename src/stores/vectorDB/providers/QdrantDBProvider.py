@@ -23,7 +23,7 @@ class QdrantDBProvider(VectorDBInterface):
 
 
     def connect(self):
-        self.connect = QdrantClient(path=self.db_path)
+        self.client = QdrantClient(path=self.db_path)
 
     def disconnect(self):
         return None

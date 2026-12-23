@@ -4,7 +4,7 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from helpers.config import get_settings
 from stores.llm.LLMProviderFactory import LLMProviderFactory
 from stores.vectorDB.VectorDBProviderFactory import VectorDBProviderFactory
-from stores.llm.templets.templet_parser import TempletParser
+from stores.llm.templates.templet_parser import TempletParser
 #from dotenv import load_dotenv
 #load_dotenv(".env")
 

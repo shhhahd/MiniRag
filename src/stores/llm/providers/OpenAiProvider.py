@@ -58,7 +58,7 @@ class OpenAiProvider(LLMInterface):
            model = self.generation_model_id,
            messages = chat_history,
            max_tokens = max_output_token,
-           tempreture = tempreture  
+           temperature = tempreture  
         )
 
         if not response or not response.choices or len(response.choices) == 0 or not response.choices[0].message:

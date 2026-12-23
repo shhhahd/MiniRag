@@ -95,6 +95,7 @@ test
 # Environments
 .env
 .venv
+.env.prod
 env/
 venv/
 ENV/

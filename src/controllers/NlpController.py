@@ -58,7 +58,7 @@ class NLPController(BaseController):
         _ = self.vectordb_client.insert_many(
             collection_name= collection_name, texts= texts, 
             vectors = vectors, metadata = metadata, 
-            record_id=chunks_ids
+            record_ids=chunks_ids
             )
 
 

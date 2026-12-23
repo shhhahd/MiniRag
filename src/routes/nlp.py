@@ -1,7 +1,7 @@
 import asyncio
 import logging
 from tqdm.auto import tqdm
-
+import asyncio
 
 from fastapi import FastAPI, APIRouter, Request, status
 from fastapi.responses import JSONResponse
@@ -14,7 +14,7 @@ from models.AssetModel import AssetModel
 
 from controllers.NlpController import NLPController
 
-from stores.llm.templets.templet_parser import TempletParser
+from stores.llm.templates.templet_parser import TempletParser
 from models.enums.ResponseEnums import ResponseSignal 
 
 
@@ -26,7 +26,7 @@ nlp_router = APIRouter(
 )
 
 @nlp_router.post("/index/push/{project_id}")
-async def index_project(request: Request, project_id: int, push_request: PushRequest):
+async def index_project(request: Request, project_id: str, push_request: PushRequest):
         
         project_model = await ProjectModel.create_instance(
                      db_client=request.app.db_client
@@ -85,6 +85,7 @@ async def index_project(request: Request, project_id: int, push_request: PushReq
                 }
             )
             inserted_items_count += len(page_chunks)
+            await asyncio.sleep(2)
         
         return JSONResponse(
              content={
@@ -94,7 +95,7 @@ async def index_project(request: Request, project_id: int, push_request: PushReq
     )
 
 @nlp_router.get("/index/info/{project_id}")
-async def index_project(request: Request, project_id: int):
+async def index_project(request: Request, project_id: str):
         
         project_model = await ProjectModel.create_instance(
                      db_client=request.app.db_client
@@ -128,7 +129,7 @@ async def index_project(request: Request, project_id: int):
     )
 
 @nlp_router.post("/index/search/{project_id}")
-async def index_project(request: Request, project_id: int, search_request=SearchRequest):
+async def index_project(request: Request, project_id: str, search_request:SearchRequest):
        
     project_model = await ProjectModel.create_instance(
                          db_client=request.app.db_client
@@ -170,7 +171,7 @@ async def index_project(request: Request, project_id: int, search_request=Search
                        )
 
 @nlp_router.post("/index/answer/{project_id}")
-async def index_project(request: Request, project_id: int, search_request=SearchRequest):
+async def index_project(request: Request, project_id: str, search_request:SearchRequest):
        
     project_model = await ProjectModel.create_instance(
                          db_client=request.app.db_client
